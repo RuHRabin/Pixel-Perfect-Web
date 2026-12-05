@@ -4,8 +4,9 @@
 
 Lantern Keeper is a quiet, atmospheric browser game. Walk the moonlit shallows, gather drifting fireflies, slip past shadow moths, and keep your lantern burning for as long as you can.
 
-[![Play Live Demo](https://img.shields.io/badge/Play-Live%20Demo-F6D77A?style=for-the-badge)](https://ruhrabin.github.io/Pixel-Perfect-Web/)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge)](LICENSE)
+**[Play Lantern Keeper in your browser](https://ruhrbin.site/Pixel-Perfect-Web/)** · [License: Apache 2.0](LICENSE)
+
+![Lantern Keeper title screen: a moonlit night scene with the game title and Calm, Nocturne and Tempest difficulty buttons](.github/preview.webp)
 
 > **No backend. No account. No server-side game state.**
 > Just a small world running entirely in your browser.
@@ -200,7 +201,7 @@ Lantern Keeper is built by:
 
 | Contributor | Role |
 | ----------- | ---- |
-| [**RuHRabin**](https://github.com/RuHRabin) | Creator and maintainer |
+| [**Rakib Ul Hasan Rabin**](https://ruhrbin.site) ([@RuHRabin](https://github.com/RuHRabin)) | Creator and maintainer |
 | [**Claude**](https://claude.ai) (Anthropic) | AI assistant: README rewrite and documentation |
 
 Want to help? Good contributions start with something concrete: a bug, a mechanic that could be better, a performance issue, a nicer mobile interaction, or an idea that fits the game's atmosphere.
@@ -210,6 +211,12 @@ Before opening a pull request, make sure the project still builds:
 ```bash
 npm run build
 ```
+
+---
+
+## Author
+
+Made by **Rakib Ul Hasan Rabin** ([ruhrbin.site](https://ruhrbin.site), [@RuHRabin](https://x.com/RuHRabin)). Want a small browser game or an interactive page like this? See the [services](https://ruhrbin.site/#services).
 
 ---
 

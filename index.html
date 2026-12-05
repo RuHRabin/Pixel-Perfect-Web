@@ -4,21 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#070514" />
-    <meta
-      name="description"
-      content="Lantern Keeper — a painted firefly-gathering game by RuHRabin. Walk the moonlit shallows, gather falling light, dash through shadow moths, and keep your lantern burning."
-    />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070514'/%3E%3Ccircle cx='34' cy='32' r='17' fill='%23f8e9a1'/%3E%3Ccircle cx='41' cy='27' r='15' fill='%23070514'/%3E%3Ccircle cx='16' cy='18' r='2.2' fill='%23ffc845'/%3E%3Ccircle cx='13' cy='40' r='1.5' fill='%23ffc845'/%3E%3C/svg%3E"
-    />
+    <meta name="description" content="Lantern Keeper is a calm, free browser game. Walk the moonlit shallows, catch falling fireflies, dodge shadow moths and keep your lantern lit. Three difficulty levels, combos and a soundtrack generated live with Web Audio." />
+    <meta name="author" content="Rakib Ul Hasan Rabin" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://ruhrbin.site/Pixel-Perfect-Web/" />
+    <link rel="icon" href="https://ruhrbin.site/Pixel-Perfect-Web/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="https://ruhrbin.site/Pixel-Perfect-Web/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lantern Keeper" />
+    <meta property="og:title" content="Lantern Keeper – catch falling light before the night takes it" />
+    <meta property="og:description" content="A calm, free browser game: catch fireflies, dodge shadow moths and keep your lantern lit." />
+    <meta property="og:url" content="https://ruhrbin.site/Pixel-Perfect-Web/" />
+    <meta property="og:image" content="https://ruhrbin.site/Pixel-Perfect-Web/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lantern Keeper title screen: a moonlit night scene with the game title and Calm, Nocturne and Tempest difficulty buttons" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://ruhrbin.site/Pixel-Perfect-Web/og.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://ruhrbin.site/Pixel-Perfect-Web/#game","name":"Lantern Keeper","url":"https://ruhrbin.site/Pixel-Perfect-Web/","description":"Lantern Keeper is a calm, free browser game. Walk the moonlit shallows, catch falling fireflies, dodge shadow moths and keep your lantern lit. Three difficulty levels, combos and a soundtrack generated live with Web Audio.","image":"https://ruhrbin.site/Pixel-Perfect-Web/og.jpg","genre":["Casual","Arcade"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"codeRepository":"https://github.com/RuHRabin/Pixel-Perfect-Web","license":"https://www.apache.org/licenses/LICENSE-2.0"},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","jobTitle":"Python & Web Developer, AI Builder","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+    
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <title>Lantern Keeper — a nocturne by RuHRabin</title>
+    <title>Lantern Keeper – a calm firefly-catching browser game</title>
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -43,7 +55,7 @@
 
       <div class="nav-actions">
         <button id="soundBtn" class="icon-btn" type="button" aria-pressed="false" title="Toggle sound (M)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" /><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7" /></svg>
+          <span class="ic-stack" aria-hidden="true"><i class="ic ic-speaker" aria-hidden="true"></i><i class="ic ic-wave wave" aria-hidden="true"></i></span>
           <span class="sr-only">Toggle sound</span>
         </button>
         <a
@@ -83,10 +95,7 @@
 
               <div class="hud-phase">
                 <div class="dial">
-                  <svg viewBox="0 0 48 48" aria-hidden="true">
-                    <circle class="track" cx="24" cy="24" r="21" />
-                    <circle class="fill" id="phaseArc" cx="24" cy="24" r="21" stroke-dasharray="0 132" />
-                  </svg>
+                  <span class="dial-ring" id="phaseArc" aria-hidden="true"></span>
                   <span class="dial-in"><i>月</i><b id="phase">1</b></span>
                 </div>
                 <p class="sub">phase</p>
@@ -112,7 +121,7 @@
           </div>
 
           <button class="pause-btn" id="pauseBtn" type="button" hidden aria-label="Pause">
-            <svg viewBox="0 0 12 14" aria-hidden="true"><rect width="4" height="14" rx="1" /><rect x="8" width="4" height="14" rx="1" /></svg>
+            <i class="ic ic-pause" aria-hidden="true"></i>
           </button>
 
           <!-- ===== Overlays ===== -->
@@ -141,7 +150,7 @@
               <div class="ov-actions">
                 <button class="btn btn-primary" id="startBtn" type="button">
                   Begin the night
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  <i class="ic ic-arrow-right" aria-hidden="true"></i>
                 </button>
                 <a class="btn btn-ghost" href="#guide">How to play</a>
               </div>
@@ -215,7 +224,7 @@
             </div>
             <a class="btn btn-primary reveal" href="#play">
               Take the lantern
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+              <i class="ic ic-arrow-up" aria-hidden="true"></i>
             </a>
           </div>
 

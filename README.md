@@ -117,8 +117,8 @@ Pixel-Perfect-Web/
 │       └── deploy.yml
 ├── src/
 │   ├── assets/
-│   │   ├── hero-desktop.jpg
-│   │   └── hero-mobile.jpg
+│   │   ├── hero-desktop.webp
+│   │   └── hero-mobile.webp
 │   ├── audio.js
 │   ├── game.js
 │   ├── main.js
@@ -216,7 +216,7 @@ npm run build
 
 ## Author
 
-Made by **Rakib Ul Hasan Rabin** ([ruhrbin.site](https://ruhrbin.site), [@RuHRabin](https://x.com/RuHRabin)). Want a small browser game or an interactive page like this? See the [services](https://ruhrbin.site/#services).
+Made by **Rakib Ul Hasan Rabin** ([ruhrbin.site](https://ruhrbin.site), [GitHub](https://github.com/RuHRabin), [X](https://x.com/RuHRabin)).
 
 ---
 

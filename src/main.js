@@ -6,8 +6,8 @@
 import "./style.css";
 import { LanternGame } from "./game.js";
 import { audio } from "./audio.js";
-import bgWide from "./assets/hero-desktop.jpg";
-import bgTall from "./assets/hero-mobile.jpg";
+import bgWide from "./assets/hero-desktop.webp";
+import bgTall from "./assets/hero-mobile.webp";
 
 const $ = (id) => document.getElementById(id);
 const RUNS_KEY = "lk-runs-v2";
@@ -151,7 +151,7 @@ function paintHUD(s) {
   hud.phase.textContent = s.phase;
 
   const pct = s.target ? s.caught / s.target : 0;
-  hud.arc.setAttribute("stroke-dasharray", `${pct * 132} 132`);
+  hud.arc.style.setProperty("--p", pct);
 
   hud.light.style.transform = `scaleX(${Math.max(0, s.light) / 100})`;
   hud.meter.classList.toggle("low", s.light < 30);

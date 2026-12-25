@@ -12,6 +12,7 @@ import bgTall from "./assets/hero-mobile.webp";
 const $ = (id) => document.getElementById(id);
 const RUNS_KEY = "lk-runs-v2";
 const BEST_KEY = "lk-best-v2";
+const TOTALS_KEY = "lk-totals-v2";
 const DIFF_KEY = "lk-diff-v2";
 const SOUND_KEY = "lk-sound-v2";
 
@@ -24,8 +25,25 @@ const store = {
   best() {
     try { return Number(localStorage.getItem(BEST_KEY)) || 0; } catch { return 0; }
   },
+  /** Every night ever walked. Only the best six runs are kept, so they can't be added up for this. */
+  totals() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(TOTALS_KEY));
+      if (saved) return saved;
+    } catch { /* start from the runs */ }
+    const runs = store.runs();
+    return {
+      nights: runs.length,
+      light: runs.reduce((a, r) => a + r.score, 0),
+      caught: runs.reduce((a, r) => a + (r.caught || 0), 0),
+    };
+  },
   save(run) {
     try {
+      const t = store.totals();
+      localStorage.setItem(TOTALS_KEY, JSON.stringify({
+        nights: t.nights + 1, light: t.light + run.score, caught: t.caught + (run.caught || 0),
+      }));
       const runs = store.runs();
       runs.push(run);
       runs.sort((a, b) => b.score - a.score);
@@ -34,7 +52,7 @@ const store = {
     } catch { /* storage blocked */ }
   },
   clear() {
-    try { localStorage.removeItem(RUNS_KEY); localStorage.removeItem(BEST_KEY); } catch { /* noop */ }
+    try { localStorage.removeItem(RUNS_KEY); localStorage.removeItem(BEST_KEY); localStorage.removeItem(TOTALS_KEY); } catch { /* noop */ }
   },
 };
 
@@ -123,11 +141,10 @@ function renderChronicle() {
       </li>`).join("")
     : `<li><span class="empty">No nights recorded yet — the water is still.</span></li>`;
 
-  const total = runs.reduce((a, r) => a + r.score, 0);
-  const caught = runs.reduce((a, r) => a + (r.caught || 0), 0);
+  const { nights, light, caught } = store.totals();
   $("totals").innerHTML = `
-    <div><p>Nights walked</p><b>${runs.length}</b></div>
-    <div><p>Light gathered</p><b>${total.toLocaleString()}</b></div>
+    <div><p>Nights walked</p><b>${nights.toLocaleString()}</b></div>
+    <div><p>Light gathered</p><b>${light.toLocaleString()}</b></div>
     <div><p>Motes caught</p><b>${caught.toLocaleString()}</b></div>
     <div><p>Best night</p><b>${store.best().toLocaleString()}</b></div>`;
 }

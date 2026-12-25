@@ -319,8 +319,14 @@ canvas.addEventListener("touchmove", (e) => {
 
 // keyboard
 const heldKeys = new Set();
+let stageInView = true;
 window.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return; // Ctrl+A, Ctrl+D and the like belong to the browser
   const k = e.key.toLowerCase();
+  if (k === " " && game.state !== "playing") {
+    // outside a run, Space presses the focused button, and scrolls the page when the game is out of view
+    if (!stageInView || e.target.closest?.("a, button")) return;
+  }
   if (["arrowleft", "a"].includes(k)) { heldKeys.add("l"); game.setKeyDir(-1); e.preventDefault(); }
   else if (["arrowright", "d"].includes(k)) { heldKeys.add("r"); game.setKeyDir(1); e.preventDefault(); }
   else if (k === " ") {
@@ -343,6 +349,9 @@ window.addEventListener("keyup", (e) => {
   if (["arrowright", "d"].includes(k)) heldKeys.delete("r");
   game.setKeyDir(heldKeys.has("l") ? -1 : heldKeys.has("r") ? 1 : 0);
 });
+
+// a key let go in another window sends no event here
+window.addEventListener("blur", () => { heldKeys.clear(); game.setKeyDir(0); });
 
 // touch buttons
 document.querySelectorAll(".tbtn").forEach((btn) => {
@@ -390,6 +399,7 @@ window.addEventListener("orientationchange", () => setTimeout(() => game.resize(
 // auto-pause when scrolled away
 new IntersectionObserver(
   ([entry]) => {
+    stageInView = entry.isIntersecting;
     if (!entry.isIntersecting && game.state === "playing") {
       game.pause();
       showOverlay("pause");
